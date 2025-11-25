@@ -2,105 +2,106 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Premium Dark Theme: Black Background, Gold + White Accents */
 
 @layer base {
   :root {
-    /* ScholarGen Educational Theme - Light Mode */
-    --background: 240 20% 99%;
-    --foreground: 222 47% 11%;
+    /* Light variables fallback (optional) */
+    --background: 0 0% 5%;         /* Black background */
+    --foreground: 0 0% 100%;       /* White text */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card: 0 0% 10%;              /* Dark card */
+    --card-foreground: 45 100% 75%;/* Gold text */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 45 100% 75%;
 
-    /* Deep indigo primary for trust & learning */
-    --primary: 239 84% 52%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 239 84% 67%;
+    /* Primary Gold */
+    --primary: 45 100% 50%;        /* Gold */
+    --primary-foreground: 0 0% 0%; /* Black text on gold */
+    --primary-glow: 45 100% 70%;
 
-    /* Vibrant coral accent for energy */
-    --secondary: 15 85% 62%;
-    --secondary-foreground: 0 0% 100%;
+    /* Secondary gold/white accent */
+    --secondary: 45 100% 70%;
+    --secondary-foreground: 0 0% 0%;
 
-    --muted: 240 20% 96%;
-    --muted-foreground: 240 5% 45%;
+    /* Muted dark gray */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 271 76% 53%;
-    --accent-foreground: 0 0% 100%;
+    /* Accent bright gold */
+    --accent: 45 100% 60%;
+    --accent-foreground: 0 0% 0%;
 
     /* Success green */
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
 
-    /* Warning amber for time pressure */
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+    /* Warning amber/gold */
+    --warning: 45 100% 60%;
+    --warning-foreground: 0 0% 0%;
 
+    /* Destructive red */
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 20% 90%;
-    --input: 240 20% 93%;
-    --ring: 239 84% 52%;
+    --border: 45 100% 30%;
+    --input: 0 0% 12%;
+    --ring: 45 100% 50%;
 
     --radius: 0.75rem;
 
-    /* Custom gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(239 84% 52%), hsl(271 76% 53%));
-    --gradient-success: linear-gradient(135deg, hsl(142 71% 45%), hsl(158 64% 52%));
-    --gradient-coral: linear-gradient(135deg, hsl(15 85% 62%), hsl(25 95% 57%));
-    
+    /* Gradients: Black → Gold → White */
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 5%), hsl(45 100% 50%), hsl(0 0% 100%));
+    --gradient-success: linear-gradient(135deg, hsl(142 71% 45%), hsl(150 80% 50%));
+    --gradient-coral: linear-gradient(135deg, hsl(45 100% 60%), hsl(0 0% 100%));
+
     /* Shadows */
-    --shadow-glow: 0 8px 32px -8px hsl(239 84% 52% / 0.3);
-    --shadow-card: 0 2px 8px -2px hsl(240 5% 45% / 0.1);
-    
-    /* Transitions */
+    --shadow-glow: 0 8px 32px -8px hsl(45 100% 50% / 0.5);
+    --shadow-card: 0 2px 8px -2px hsl(0 0% 0% / 0.5);
+
+    /* Smooth transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+  /* Dark Mode (optional if toggling) */
   .dark {
-    --background: 222 47% 7%;
-    --foreground: 240 20% 98%;
+    --background: 0 0% 5%;         /* Black background */
+    --foreground: 0 0% 100%;       /* White text */
 
-    --card: 222 47% 10%;
-    --card-foreground: 240 20% 98%;
+    --card: 0 0% 12%;
+    --card-foreground: 45 100% 75%;
 
-    --popover: 222 47% 10%;
-    --popover-foreground: 240 20% 98%;
+    --popover: 0 0% 15%;
+    --popover-foreground: 45 100% 75%;
 
-    --primary: 239 84% 60%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 239 84% 75%;
+    --primary: 45 100% 60%;
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 15 85% 55%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 45 100% 70%;
+    --secondary-foreground: 0 0% 0%;
 
-    --muted: 222 47% 15%;
-    --muted-foreground: 240 5% 65%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 271 76% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 45 100% 70%;
+    --accent-foreground: 0 0% 0%;
 
     --success: 142 71% 50%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 55%;
-    --warning-foreground: 0 0% 100%;
+    --warning: 45 100% 65%;
+    --warning-foreground: 0 0% 0%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 222 47% 18%;
-    --input: 222 47% 15%;
-    --ring: 239 84% 60%;
+    --border: 45 100% 30%;
+    --input: 0 0% 12%;
+    --ring: 45 100% 60%;
 
-    --shadow-glow: 0 8px 32px -8px hsl(239 84% 60% / 0.4);
-    --shadow-card: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
+    --shadow-glow: 0 8px 32px -8px hsl(45 100% 60% / 0.5);
+    --shadow-card: 0 2px 8px -2px hsl(0 0% 0% / 0.6);
   }
 }
 
